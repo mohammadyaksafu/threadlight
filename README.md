@@ -13,6 +13,23 @@ Prototype for the International AI Builders Congress, track JusticeSphere AI > C
 > (GitHub Pages) makes no language-model, OCR or network API calls; the only external request is for
 > Google Fonts. The **v2 backend** below does call models (Gemini, local Ollama models), on synthetic files only.
 
+## Quick links
+
+| What | Where |
+|---|---|
+| Live system (real backend, plain HTTP) | http://165.99.219.251:8095/ |
+| Offline demo (no backend) | https://mohammadyaksafu.github.io/threadlight/ |
+| Sign-in accounts for the demos | [Demo accounts](#demo-accounts) |
+
+## Contents
+
+- [Live backend](#v2-live-backend-in-this-repository)
+- [The scenario](#the-scenario)
+- [Repository layout](#repository-layout)
+- [Documentation](#documentation)
+- [Run the web app](#run-the-web-app)
+- [Run the tests](#run-the-tests)
+
 ## v2: live backend (in this repository)
 
 The prototype now has a real pipeline behind it. **Models read, rules decide, people approve.**
@@ -65,9 +82,11 @@ Baseline: coverage 29%, decision-support risk index 63/100, 6 open findings. Upl
 renewed certificate moves R1 and R5 to *pending human review* (coverage stays 29%); only after
 a person approves it as Compliance Officer do they become *supported* (coverage 55%).
 
-## Implemented vs planned (v1 offline prototype; see the v2 section above for what is now built)
+## Offline demo (v1): what it includes
 
-| Implemented in this prototype | Planned (not in this repo) |
+The "not in the offline demo" column is about the browser-only demo. Much of it is built in the live backend above.
+
+| In the offline demo | Not in the offline demo |
 |---|---|
 | Deterministic rules engine in Python (stdlib) and a TypeScript port with a parity test; React + TypeScript + Tailwind web app | OCR of scanned PDFs |
 | Expiry, coverage and max-age checks against the audit date | Language-model clause extraction from buyer codes |
@@ -109,6 +128,16 @@ tools/video/                     script that records the demo video from the liv
 docs/                            ARCHITECTURE, EVALUATION, REFERENCES, SUBMISSION_FIELDS, SUBMISSION_LINKS,
                                  AI_USAGE, DATA_LIFECYCLE (form answers), PROMPT_LIBRARY, VIDEO_SCRIPT
 ```
+
+## Documentation
+
+| Topic | Documents |
+|---|---|
+| Design | [Architecture](docs/ARCHITECTURE.md), [Retrieval](docs/RAG.md), [MCP](docs/MCP.md), [Model routing](docs/MODEL_ROUTING.md), [Local models](docs/LOCAL_MODELS.md) |
+| Quality and safety | [Evaluation](docs/EVALUATION.md), [Agent bench](docs/AGENT_BENCH.md), [Security](docs/SECURITY.md), [Data lifecycle](docs/DATA_LIFECYCLE.md) |
+| Operations | [Deploy](docs/DEPLOY.md) |
+| Credits and sources | [AI usage](docs/AI_USAGE.md), [Open source](docs/OSS.md), [References](docs/REFERENCES.md) |
+| Submission | [Fields](docs/SUBMISSION_FIELDS.md), [Links](docs/SUBMISSION_LINKS.md), [Prompt library](docs/PROMPT_LIBRARY.md), [Video script](docs/VIDEO_SCRIPT.md) |
 
 ## Run the web app
 
@@ -152,10 +181,10 @@ Each account also has a one-click "Demo accounts" button on the sign-in page.
 Requires Python 3.8+, Node.js 22.6+ and, for the UI check, Chrome or Edge.
 
 ```
-python3 -m unittest discover -s tests      # 37 unit tests
+python3 -m unittest discover -s tests      # 43 unit tests
 python3 tests/parity.py                    # 7 scenarios, Python vs TypeScript, must be identical
 cd web && npm run build && npm run test:ui # drives the built app in headless Chrome/Edge
-python -m pytest backend/tests -q          # v2 backend: 23 tests (needs the test Postgres on :5434)
+python -m pytest backend/tests -q          # v2 backend tests (needs the test Postgres on :5434)
 ```
 
 On Windows use `python` instead of `python3` if needed.
