@@ -7,6 +7,7 @@
 
 import asyncio
 import json
+import os
 import sys
 
 from mcp import ClientSession, StdioServerParameters
@@ -18,8 +19,9 @@ from mcp.client.streamable_http import streamablehttp_client
 async def run(transport, target, tool, args, token):
     headers = {"Authorization": "Bearer " + token} if token else None
     if transport == "stdio":
-        module = {"rules": "mcp_server.rules_server", "threadlight": "mcp_server.server"}[target]
-        conn = stdio_client(StdioServerParameters(command=sys.executable, args=["-m", module], env={"PYTHONPATH": "."}))
+        module = {"rules": "mcp_server.rules_server", "threadlight": "mcp_server.server", "evals": "mcp_server.evals_server",
+                  "dataset": "mcp_server.dataset_server", "lakehouse": "mcp_server.lakehouse_server"}[target]
+        conn = stdio_client(StdioServerParameters(command=sys.executable, args=["-m", module], env={"PYTHONPATH": ".", **({"LAKEHOUSE_ROOT": os.environ["LAKEHOUSE_ROOT"]} if "LAKEHOUSE_ROOT" in os.environ else {})}))
     elif transport == "sse":
         conn = sse_client(target, headers=headers)
     else:
